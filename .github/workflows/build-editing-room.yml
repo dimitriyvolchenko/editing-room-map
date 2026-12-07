@@ -1,23 +1,20 @@
 name: Build Editing Room
-
 on:
   push:
     branches: [main]
     paths:
+      - 'index.html'
       - 'sync/**'
       - 'sw.js'
-      - 'tools/build_sync.py'
+      - 'tools/**'
       - 'tests/**'
       - '.github/workflows/build-editing-room.yml'
   workflow_dispatch:
-
 permissions:
   contents: write
-
 concurrency:
   group: editing-room-build
   cancel-in-progress: false
-
 jobs:
   build:
     if: github.actor != 'github-actions[bot]'
@@ -29,7 +26,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Test merge and build single-file app
+      - name: Install verified v34 release once
+        run: python3 tools/upgrade_v34.py
+      - name: Test and build
         run: |
           node tests/merge.test.cjs
           node tests/offline.test.cjs
@@ -38,20 +37,20 @@ jobs:
       - name: Archive tested index
         uses: actions/upload-artifact@v4
         with:
-          name: editing-room-v33
+          name: editing-room-build
           path: |
             index.html
             sw.js
           if-no-files-found: error
           retention-days: 7
-      - name: Commit built index without touching progress files
+      - name: Commit generated application without touching progress
         run: |
-          if git diff --quiet -- index.html; then
-            echo 'Index already matches source.'
+          git add index.html sw.js sync tools/build_sync.py tests UPDATE_v34.md v34-browser-report.json
+          if git diff --cached --quiet; then
+            echo 'Application already matches source.'
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add index.html
-          git commit -m 'Build Editing Room 33: badges, bookmarks and offline shell'
+          git commit -m 'Build Editing Room 34: English Custom lanes and Things export'
           git push origin HEAD:main
