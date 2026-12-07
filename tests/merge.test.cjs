@@ -19,4 +19,6 @@ test('credential/UI fields never enter projection',()=>{let a={token:'secret',ui
 test('prototype pollution is rejected',()=>assert.throws(()=>M.merge({},JSON.parse('{"__proto__":{"x":1}}'),{a:1})));
 test('in-flight edit rebases onto acknowledged upload',()=>assert.deepEqual(M.merge({note:'old'}, {note:'newer',a:true},{note:'remote',b:true},()=> 'local').value,{note:'newer',a:true,b:true}));
 test('workspace isolation',()=>{const b=M.empty(),a=copy(b),r=copy(b);a.mobile.marks.m=true;r.davinci.marks.d=true;const v=M.merge(b,a,r).value;assert(v.mobile.marks.m);assert(v.davinci.marks.d);assert(!v.mobile.marks.d);});
+test('Custom independent lanes merge across devices',()=>{const b=M.empty(),a=copy(b),r=copy(b);a.custom.lanes.l1111={id:'l1111',title:'A',events:{}};r.custom.lanes.l2222={id:'l2222',title:'B',events:{}};const v=M.merge(b,a,r);assert.equal(v.conflicts.length,0);assert.equal(Object.keys(v.value.custom.lanes).length,2);});
+test('Custom deletion and stale remote do not resurrect a lane',()=>{const b=M.empty();b.custom.lanes.l1111={id:'l1111',title:'A',events:{}};const a=copy(b),r=copy(b);delete a.custom.lanes.l1111;assert.deepEqual(M.merge(b,a,r).value.custom.lanes,{});});
 console.log(count+' merge tests passed');

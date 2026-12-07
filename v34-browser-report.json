@@ -1,0 +1,32 @@
+{
+  "passed": [
+    "Custom is the first tab and initial view",
+    "Two independent lanes",
+    "Three events",
+    "Automatic arrow connections",
+    "Bookmark persisted",
+    "Custom badge shows 3",
+    "Things export from Settings",
+    "Things project includes headings and all three tasks",
+    "Things Inbox uses individual to-dos",
+    "Valid handoff URI",
+    "Existing Mobile route preserved",
+    "Existing DaVinci route preserved",
+    "Event completion saved",
+    "Saved custom map restores on reopen",
+    "Bookmark restored",
+    "16px input & keyboard guard",
+    "No document horizontal overflow at 320",
+    "All three tabs visible at 320",
+    "No document horizontal overflow at 390",
+    "All three tabs visible at 390",
+    "No document horizontal overflow at 430",
+    "All three tabs visible at 430",
+    "No document horizontal overflow at 768",
+    "All three tabs visible at 768",
+    "No document horizontal overflow at 1440",
+    "All three tabs visible at 1440",
+    "No uncaught browser errors"
+  ],
+  "browser": "Chromium mobile emulation, storage/network/system APIs simulated"
+}

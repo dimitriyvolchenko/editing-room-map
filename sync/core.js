@@ -20,6 +20,7 @@ function project(state){
   for(const [k,v] of Object.entries(w.custom||{}))if(v.length)r.custom[k]=copy(v);
   out[name]=r;
  }
+ out.custom=state.workspaces.custom?copy(state.workspaces.custom):{title:'',lanes:{}};
  return out;
 }
 function empty(){return project({workspaces:{mobile:{},davinci:{}}});}
@@ -33,7 +34,7 @@ function merge(base,local,remote,resolver){
   if(object(l)&&object(r)&&(object(b)||b===undefined)){
    const out={};b=b||{};
    for(const k of new Set([...Object.keys(b),...Object.keys(l),...Object.keys(r)])){
-    if(!safe(k))throw new Error('Недопустимое имя поля в файле прогресса.');
+    if(!safe(k))throw new Error('Invalid field name in progress file.');
     const v=walk(b[k],l[k],r[k],path.concat(k));if(v!==undefined)out[k]=v;
    }
    return out;

@@ -2,7 +2,7 @@
 'use strict';
 const ROOT=new URL(self.registration.scope);
 const PREFIX='er-map-shell:'+encodeURIComponent(ROOT.pathname)+':';
-const CACHE=PREFIX+'33';
+const CACHE=PREFIX+'34';
 const INDEX=new URL('index.html',ROOT).href;
 async function validShell(response){
  if(!response||!response.ok)return false;
