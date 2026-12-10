@@ -30,5 +30,5 @@ def build():
             if 'application/json' in attrs:continue
             path=Path(tmp)/f'{i}.js';path.write_text(script);subprocess.run(['node','--check',str(path)],check=True)
     TARGET.write_text(html,encoding='utf-8')
-    print('Built Editing Room 34.0.0-custom; source data and task IDs retained.')
+    print('Built Editing Room 35.0.0-weekend; source data and task IDs retained.')
 if __name__=='__main__':build()

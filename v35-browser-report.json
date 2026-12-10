@@ -1,0 +1,32 @@
+{
+  "passed": [
+    "New launch opens Custom",
+    "Five lanes and 19 dated tasks",
+    "Template marker stored",
+    "Prerolls first; Friday and Saturday separated",
+    "Three rough paragraphs on consecutive dates",
+    "One short DaVinci lesson per day",
+    "A short tap never opens the bulk export",
+    "Five-second hold opens review",
+    "Cannot send until destination is confirmed",
+    "Five projects assigned to the chosen Area",
+    "All 19 to-dos keep scheduled dates",
+    "Prerolls includes two date headings",
+    "Area ID takes precedence",
+    "Completion persists",
+    "Date edits persist",
+    "Mobile content remains intact",
+    "DaVinci content remains intact",
+    "Custom opens even after leaving on DaVinci",
+    "Reload keeps all completion and dates, no duplicate lanes",
+    "Migration preserves existing user lane and map title",
+    "Deleted template lane is not recreated",
+    "No horizontal document overflow at 320",
+    "No horizontal document overflow at 390",
+    "No horizontal document overflow at 430",
+    "No horizontal document overflow at 768",
+    "No horizontal document overflow at 1440",
+    "No uncaught browser errors"
+  ],
+  "browser": "Chromium mobile emulation, storage/network mocked; Things URI inspected but not launched"
+}

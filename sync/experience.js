@@ -16,10 +16,10 @@ if(!savedExperience||!obj(savedExperience.bookmarks)){
  state.ui.lastBookmarkMode=mode;
 }
 try{history.scrollRestoration='manual';}catch(e){}
-const EXP_BUILD='34.0.0-custom';
+const EXP_BUILD='35.0.0-weekend';
 const appDirectory=new URL('.',location.href);
 const offlinePrefix='er-map-shell:'+encodeURIComponent(appDirectory.pathname)+':';
-const offlineCache=offlinePrefix+'34';
+const offlineCache=offlinePrefix+'35';
 let experienceFrame=0,lastNativeBadge='',offlineReady=false,offlineRegistration=null;
 function selectedBookmark(preferCurrent=false){
  const u=state.ui,first=preferCurrent?mode:u.lastBookmarkMode;
@@ -82,7 +82,7 @@ function toggleBookmark(id){
  if(!removed){state.ui.lastBookmarkMode=mode;workspace().cursor=id;}
  save();paintExperience();scheduleEdges();
  if(!persistent||storageBlocked||storageConflict)toast('Bookmark changed in this page, but not saved on the device. Export a backup.');
- else toast(removed?'Bookmark removed.':'Bookmark saved on this device. The next launch will open this card.');
+ else toast(removed?'Bookmark removed.':'Bookmark saved on this device. Use Go to bookmark to return to this card.');
 }
 $('#routeEntries').addEventListener('click',e=>{
  const b=e.target.closest('[data-bookmark],[data-cursor]');if(!b)return;
@@ -153,7 +153,7 @@ $('#forceAppUpdate').removeEventListener('click',forceAppUpdate);
 forceAppUpdate=async function(){
  const button=$('#forceAppUpdate'),status=$('#updateStatus');if(button.disabled)return;button.disabled=true;
  try{
-  save();cloudGuard();checkpoint('Before updating to v34');
+  save();cloudGuard();checkpoint('Before updating to v35');
   if(!/^https?:$/.test(location.protocol))throw new Error('Open the published site; replace a downloaded index.html manually.');
   if(!navigator.onLine)throw new Error('Offline. The app remains open; progress and bookmark are saved.');
   if(cloudFlight)await cloudFlight;
@@ -185,7 +185,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 // Do not infer a bookmark deletion from a mere render or cloud refresh.
 const resetButton=$('#resetBtn');let beforeReset=null;resetButton.addEventListener('click',()=>{beforeReset=workspace();},true);resetButton.addEventListener('click',()=>{if(beforeReset!==workspace()){state.ui.bookmarks[mode]='';save();queueExperience();}});
 const buildMeta=$('meta[name="editing-room-build"]');if(buildMeta)buildMeta.content=EXP_BUILD;
-if(footer)footer.textContent='MAP EDITION · 34.0 · CUSTOM + MOBILE + DAVINCI · LOCAL + GITHUB';
-const aboutTitle=$('#aboutDialog .dialog-body p b');if(aboutTitle)aboutTitle.textContent='Editing Room · Map Edition 34.0';
+if(footer)footer.textContent='MAP EDITION · 35.0 · CUSTOM + MOBILE + DAVINCI · LOCAL + GITHUB';
+const aboutTitle=$('#aboutDialog .dialog-body p b');if(aboutTitle)aboutTitle.textContent='Editing Room · Map Edition 35.0';
 window.EditingRoomExperience=Object.freeze({build:EXP_BUILD,counts:()=>({mobile:ownTaskCount('mobile'),davinci:ownTaskCount('davinci')}),bookmark:()=>selectedBookmark(),offline:()=>offlineReady});
 setTimeout(()=>prepareOffline(false),400);

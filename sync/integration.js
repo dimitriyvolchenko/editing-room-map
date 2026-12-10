@@ -1,5 +1,5 @@
 /* Runs inside the existing Editing Room closure. Storage key and all task IDs stay unchanged. */
-const SYNC_BUILD='34.0.0-custom';
+const SYNC_BUILD='35.0.0-weekend';
 DATA.build=SYNC_BUILD;
 const Merge=window.ERMapMerge;
 const CONFIG_KEY=STORAGE_KEY+':cloud.config.v1';
@@ -141,6 +141,11 @@ async function syncCloud(manual=true,resolution=null){
     if(file&&(file.encoding!=='base64'||!file.content||file.size>950000))throw new Error('The file is too large or unsupported. Local data has not changed.');
     const raw=file?JSON.parse(decode64(file.content)):null,remote=raw?validateRemote(raw):Merge.empty();
     const local=Merge.project(state),base=usableBase()||Merge.empty();
+    // Two newly upgraded devices share the same deterministic template. Use its original
+    // values as the common ancestor for template lanes, not for other user-created data.
+    if(local.custom.weekend20261210===true&&remote.custom.weekend20261210===true&&base.custom.weekend20261210!==true){
+     const seededBase=Merge.copy(base.custom);if(installWeekendPlan(seededBase))base.custom=seededBase;
+    }
     const resolve=resolution&&resolution.target===cloudTarget(c)?issue=>{
      const old=resolution.conflicts.find(x=>x.path===issue.path);
      return old&&Merge.equal(old.local,issue.local)&&Merge.equal(old.remote,issue.remote)?resolution.choice:undefined;

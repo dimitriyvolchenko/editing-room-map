@@ -1,0 +1,12 @@
+# Editing Room 35.0.0-weekend · 10 December 2026
+
+- Custom opens on every new launch, regardless of the previous built-in route. A saved Custom bookmark is restored; Mobile/DaVinci bookmarks remain accessible via their resume controls.
+- Five dated lanes for 11–13 December 2026: Prerolls, Script, Footage & Scene Selection, Balabanov & Brat Research, Skills Development. Nineteen initial events. The template is installed once, with stable IDs and a synced marker. Existing lanes, notes and progress remain; the plan appears first. Do not delete site data to update.
+- Events have an editable Scheduled date. Lanes show date dividers, and Things exports map the date to `when`. Prerolls has separate Friday and Saturday date groups. The schedule and completion flags are editable.
+- At the top of Custom, hold Export to Things for five seconds and release to review. A short tap or canceled gesture cannot launch the export. Create an Area named Editing Room in Things first, or enter the exact title/ID of an existing Area. Confirm the Area exists, then tap Open in Things. Each lane is a separate new project, with dated to-dos and day headings. This is a one-way creation export; repeated exports can duplicate projects. The official Things URL scheme has no Area creation operation. Settings and per-event export still support smaller selections and JSON fallback. No Things token is required for creation.
+- GitHub progress still uses the original browser storage key and private planner-data repository by default. Dates and the template marker are synced. **Update all devices before syncing**: v34 does not recognize the new date fields and template marker. If both newly upgraded devices share the template, the merge uses its original values as the template baseline. Conflicts are never silently overwritten.
+- Use Settings → Save across devices → App update → Force update. The versioned worker caches only the HTML shell. Backup before changing devices. Existing Mobile and DaVinci content is unchanged (77/93 actions; 388/528 original steps).
+
+Tests: 17 merge cases, 12 service-worker cases, 27 Chromium emulation checks (including startup, migration, dates, export hold, decoded Things payload, widths 320–1440). Things handoff and native iOS keyboard/device behavior were not physically tested. GitHub connection requires the user's own narrowly scoped token; do not share it in chat.
+
+Official Things URL Scheme: https://culturedcode.com/things/support/articles/2803573/
